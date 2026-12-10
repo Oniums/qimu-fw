@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.20)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(ofk_nrf52840dk C)
+
+set(kit "${CMAKE_CURRENT_LIST_DIR}/../..")
+add_subdirectory("${kit}" ofk-core)
+add_subdirectory("${kit}/examples/thermal_indicator" ofk-example)
+target_link_libraries(ofk PRIVATE zephyr_interface)
+target_link_libraries(thermal_indicator PRIVATE zephyr_interface)
+target_sources(app PRIVATE main.c "${kit}/ports/zephyr/zephyr_io.c")
+target_sources_ifdef(CONFIG_I2C app PRIVATE "${kit}/ports/zephyr/zephyr_i2c.c")
+target_include_directories(app PRIVATE "${kit}/ports/zephyr")
+target_link_libraries(app PRIVATE thermal_indicator)
