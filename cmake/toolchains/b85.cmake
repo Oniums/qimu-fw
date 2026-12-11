@@ -1,0 +1,6 @@
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+if(NOT CMAKE_C_COMPILER)
+    set(CMAKE_C_COMPILER tc32-elf-gcc)
+endif()
+set(CMAKE_C_FLAGS_INIT "-fshort-enums -fpack-struct -fshort-wchar -ffunction-sections -fdata-sections")
